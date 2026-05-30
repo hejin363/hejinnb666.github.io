@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾光屿｜双端互通服务器 - 官方主页</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+            --mc-green: #4ade80;
+            --mc-brown: #a16207;
+            --mc-stone: #6b7280;
+            --qq-blue: #12B7F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Minecraft方块背景 */
+        .mc-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            margin-right: 0.5rem;
+            color: var(--mc-green);
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://picsum.photos/seed/minecraft/1920/1080') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            animation: fadeInUp 1s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--mc-green);
+            border-radius: 2px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        /* 服主信息卡片（新增） */
+        .owner-info {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 0.6rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem auto 1.8rem;
+            border: 1px solid rgba(59,130,246,0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: fadeInUp 1s ease 0.3s;
+            animation-fill-mode: both;
+        }
+
+        .owner-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .owner-item i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .owner-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .owner-item a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            animation: fadeInUp 1s ease 0.5s;
+            animation-fill-mode: both;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+        .secondary-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+            animation: fadeInUp 1s ease 0.5s;
+            animation-fill-mode: both;
+        }
+
+        .secondary-button:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Minecraft风格卡片 */
+        .features {
+            padding: 5rem 0;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.9));
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--mc-green), var(--primary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        /* QQ群卡片样式 */
+        .qq-group-section {
+            padding: 5rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .qq-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(18, 183, 245, 0.2);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qq-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--qq-blue);
+            box-shadow: 0 25px 40px -12px rgba(18, 183, 245, 0.3);
+        }
+
+        .qq-icon-wrapper {
+            background: linear-gradient(145deg, #12B7F5, #0a8bc2);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 20px rgba(18, 183, 245, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .qq-card:hover .qq-icon-wrapper {
+            transform: scale(1.05);
+        }
+
+        .qq-icon-wrapper i {
+            font-size: 3.2rem;
+            color: white;
+        }
+
+        .qq-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .qq-number {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            background: #f0f2f5;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            margin: 1rem 0;
+            letter-spacing: 1px;
+            color: var(--qq-blue);
+            border: 1px solid #e2e8f0;
+        }
+
+        .qq-desc {
+            color: var(--text-light);
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .click-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(18, 183, 245, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: var(--qq-blue);
+            margin-top: 1.2rem;
+        }
+
+        /* 服务器信息卡片 */
+        .server-info {
+            padding: 5rem 0;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .server-info::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.9));
+            z-index: 1;
+        }
+
+        .server-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .server-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .server-ip {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .server-port {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .version-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .version-box {
+            padding: 1rem 1.5rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .version-box:hover {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: var(--primary-color);
+        }
+
+        .version-box h5 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .version-box p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* 服务器状态 */
+        .server-status {
+            padding: 5rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .status-online {
+            color: var(--secondary-color);
+        }
+
+        /* Minecraft方块装饰 */
+        .mc-block {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--mc-green);
+            margin: 0 5px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .mc-block:nth-child(2) {
+            background: var(--mc-brown);
+            animation-delay: 0.5s;
+        }
+
+        .mc-block:nth-child(3) {
+            background: var(--mc-stone);
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 服务器规则 */
+        .rules {
+            padding: 5rem 0;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .rules::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, transparent, rgba(255,255,255,0.9));
+            z-index: 1;
+        }
+
+        .rule-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .rule-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--text-dark);
+            padding: 3rem 0;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links a {
+            color: #d1d5db;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .secondary-button {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .mc-block {
+                display: none;
+            }
+            
+            .server-ip {
+                font-size: 1.4rem;
+            }
+            
+            .version-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .qq-number {
+                font-size: 1.4rem;
+            }
+
+            .owner-info {
+                flex-direction: column;
+                background: rgba(255,255,255,0.9);
+                gap: 0.6rem;
+                padding: 1rem 1.2rem;
+                border-radius: 32px;
+            }
+        }
+
+        /* Minecraft风格按钮 */
+        .mc-button {
+            background: var(--mc-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mc-button:hover {
+            background: #22c55e;
+            transform: scale(1.05);
+        }
+
+        .mc-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .mc-button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* 复制按钮 */
+        .copy-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .copy-button:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .copy-button.copied {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="mc-bg"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-sun"></i> 拾光屿｜双端互通服务器</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">特色</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#qqgroup">QQ群</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#status">状态</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rules">规则</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 - 新增服主信息 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>欢迎来到 拾光屿｜双端互通服务器</h1>
+                <p>Java版与基岩版互通，支持多版本连接，体验最纯粹的方块世界 · 纯生存原味玩法</p>
+                
+                <!-- 服主信息板块 -->
+                <div class="owner-info">
+                    <div class="owner-item"><i class="fas fa-user-astronaut"></i> 服主：是合金啊</div>
+                    <div class="owner-item"><i class="fab fa-bilibili"></i> 服主B站：<a href="https://space.bilibili.com/" target="_blank">无聊de下界合金</a> <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i></div>
+                </div>
+                
+                <div>
+                    <a href="#server-info" class="cta-button mc-button">立即加入</a>
+                    <a href="#features" class="secondary-button">了解更多</a>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <span class="mc-block"></span>
+                    <span class="mc-block"></span>
+                    <span class="mc-block"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务器特色 -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">服务器特色</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-tree"></i></div>
+                        <h3>纯生存服务器</h3>
+                        <p>纯生存原版服，加入各种实用的插件，还原经典生存体验且不破坏平衡性</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <h3>Java基岩互通</h3>
+                        <p>Java版与基岩版完美互通，所有玩家可以一起游戏</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h3>活跃社区</h3>
+                        <p>庞大的玩家社区，丰富的社交活动，结识志同道合的朋友</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 官方QQ群板块 - 群号778774310，加群答案已更改 -->
+    <section class="qq-group-section" id="qqgroup">
+        <div class="container">
+            <h2 class="section-title">官方玩家社群</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="qq-card" id="qqCard">
+                        <div class="qq-icon-wrapper"><i class="fab fa-qq"></i></div>
+                        <h3>官方QQ群</h3>
+                        <div class="qq-number">778774310</div>
+                        <p class="qq-desc">一群志同道合的冒险家 | 游戏资讯 | 组队开黑 | 活动通知</p>
+                        <div class="click-hint"><i class="fas fa-mouse-pointer"></i> 点击卡片跳转群介绍页 <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务器信息 -->
+    <section class="server-info" id="server-info">
+        <div class="container">
+            <h2 class="section-title">服务器信息</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="server-card">
+                        <button class="copy-button" onclick="copyServerInfo()"><i class="fas fa-copy"></i> 复制</button>
+                        <h3>服务器地址</h3>
+                        <div class="server-ip">play.simpfun.cn</div>
+                        <div class="server-port">端口: 41350</div>
+                        <div class="version-info">
+                            <div class="version-box"><h5><i class="fab fa-java me-2"></i>Java版</h5><p>支持版本: 1.21.11</p></div>
+                            <div class="version-box"><h5><i class="fas fa-mobile-alt me-2"></i>基岩版</h5><p>支持版本: 1.21.13X ~ 26.0</p></div>
+                        </div>
+                        <p class="text-muted mt-3 mb-0"><i class="fas fa-info-circle"></i> 基岩版支持 1.21.13x 至 26.0，推荐使用最新稳定版</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务器状态 -->
+    <section class="server-status" id="status">
+        <div class="container">
+            <h2 class="section-title">服务器状态</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="status-card">
+                        <h3>服务器状态</h3>
+                        <p class="mt-3"><i class="fas fa-circle status-online me-2"></i>在线运行中</p>
+                        <p class="text-muted mt-2" id="uptimeText">已运行 105 天</p>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="status-card">
+                        <h3>服务器延迟</h3>
+                        <p class="mt-3"><span class="display-4 text-success">12ms</span></p>
+                        <p class="text-muted mt-2">平均延迟</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务器规则 -->
+    <section class="rules" id="rules">
+        <div class="container">
+            <h2 class="section-title">服务器规则</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-4">基本规则</h3>
+                    <div class="rule-item"><h5>1. 禁止使用作弊模组</h5><p>包括但不限于X-Ray、自动挖矿等破坏游戏公平性的模组</p></div>
+                    <div class="rule-item"><h5>2. 禁止恶意破坏他人建筑</h5><p>尊重每一位玩家的劳动成果，维护良好的游戏环境</p></div>
+                    <div class="rule-item"><h5>3. 禁止发布不良信息</h5><p>包括但不限于色情、暴力、政治敏感内容</p></div>
+                    <div class="rule-item"><h5>4. 白名单准入制</h5><p>找服主或者管理员添加白名单后即可游玩服务器，保证社区纯净</p></div>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="mb-4">违规处理</h3>
+                    <div class="rule-item"><h5>1. 首次违规：警告处理</h5><p>管理员会进行口头警告，请立即改正</p></div>
+                    <div class="rule-item"><h5>2. 再次违规：临时封禁</h5><p>根据违规程度，封禁3-7天不等</p></div>
+                    <div class="rule-item"><h5>3. 严重违规：永久封禁</h5><p>恶意作弊、破坏游戏秩序等行为将永久封禁</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3><i class="fas fa-sun me-2"></i>拾光屿｜双端互通服务器</h3>
+                    <p class="text-muted">纯生存原版服 · 实用插件加持 · 官方QQ群热烈招募中</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                    <p class="text-muted mt-3">© 2025 拾光屿服务器. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 运行天数动态逻辑
+        function calcUptimeDays() {
+            let stored = localStorage.getItem('server_uptime_days');
+            let lastDate = localStorage.getItem('uptime_last_date');
+            const todayStr = new Date().toDateString();
+            if (stored && lastDate === todayStr) {
+                return parseInt(stored);
+            } else {
+                let newDays = 105;
+                if (stored) {
+                    newDays = parseInt(stored) + 1;
+                }
+                localStorage.setItem('server_uptime_days', newDays);
+                localStorage.setItem('uptime_last_date', todayStr);
+                return newDays;
+            }
+        }
+        function updateUptimeDisplay() {
+            const uptimeSpan = document.getElementById('uptimeText');
+            if (uptimeSpan) uptimeSpan.innerHTML = `已运行 ${calcUptimeDays()} 天`;
+        }
+        updateUptimeDisplay();
+
+        // 滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.feature-card, .qq-card, .status-card, .rule-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        function copyServerInfo() {
+            const serverInfo = 'play.simpfun.cn:41350';
+            navigator.clipboard.writeText(serverInfo).then(() => {
+                const copyButton = document.querySelector('.copy-button');
+                const originalHtml = copyButton.innerHTML;
+                copyButton.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                copyButton.classList.add('copied');
+                setTimeout(() => {
+                    copyButton.innerHTML = originalHtml;
+                    copyButton.classList.remove('copied');
+                }, 2000);
+            }).catch(() => alert('手动复制地址: play.simpfun.cn:41350'));
+        }
+
+        // QQ群介绍界面 (加群答案 hejinnb666)
+        function openQQGroupIntro() {
+            const overlayDiv = document.createElement('div');
+            overlayDiv.id = 'qqIntroOverlay';
+            overlayDiv.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(12px); z-index:10000; display:flex; align-items:center; justify-content:center; animation:fadeInUp 0.3s ease;`;
+            const introCard = document.createElement('div');
+            introCard.style.cssText = `background: linear-gradient(145deg, #ffffff, #f9fafc); max-width:500px; width:90%; border-radius:32px; padding:2rem 1.8rem; text-align:center; box-shadow:0 30px 50px rgba(0,0,0,0.3); border:1px solid rgba(18,183,245,0.3); position:relative; transform:scale(0.95); animation:scaleIn 0.2s forwards;`;
+            introCard.innerHTML = `
+                <button id="closeIntroBtn" style="position:absolute; top:16px; right:20px; background:none; border:none; font-size:28px; cursor:pointer; color:#6b7280;">&times;</button>
+                <div style="background:linear-gradient(135deg, #12B7F5, #0a8bc2); width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;"><i class="fab fa-qq" style="font-size:3rem; color:white;"></i></div>
+                <h2 style="font-size:1.8rem; font-weight:bold; margin-bottom:0.5rem;">✨ 官方QQ交流群 ✨</h2>
+                <div style="background:#eef2ff; padding:0.8rem; border-radius:60px; display:inline-block; margin:1rem auto; font-size:1.8rem; font-weight:bold; font-family:monospace; color:#12B7F5;">778774310</div>
+                <div style="margin:1rem 0; font-size:1rem; color:#374151;">
+                    <p><i class="fas fa-users"></i> 当前成员: 45人</p>
+                    <p><i class="fas fa-gamepad"></i> 生存开黑 | 建筑交流 | 生电技术</p>
+                    <p><i class="fas fa-gift"></i> 定期举办内部活动 & 福利</p>
+                    <hr>
+                    <p style="font-size:0.9rem;">📌 加群答案: <strong style="background:#f1f5f9; padding:0.2rem 0.6rem; border-radius:20px;">hejinnb666</strong> (填写正确秒批)</p>
+                </div>
+                <button id="copyQQBtn" class="mc-button" style="background:#12B7F5; margin:0.5rem 0; padding:0.7rem 1.5rem;">复制群号 <i class="fas fa-copy"></i></button>
+                <p class="text-muted mt-3" style="font-size:0.75rem;">点击外部或关闭按钮返回官网</p>
+            `;
+            overlayDiv.appendChild(introCard);
+            document.body.appendChild(overlayDiv);
+            const closeBtn = introCard.querySelector('#closeIntroBtn');
+            closeBtn.addEventListener('click', () => overlayDiv.remove());
+            overlayDiv.addEventListener('click', (e) => { if (e.target === overlayDiv) overlayDiv.remove(); });
+            const copyQQ = introCard.querySelector('#copyQQBtn');
+            copyQQ.addEventListener('click', () => {
+                navigator.clipboard.writeText('778774310').then(() => {
+                    copyQQ.innerHTML = '<i class="fas fa-check"></i> 已复制群号';
+                    setTimeout(() => { copyQQ.innerHTML = '复制群号 <i class="fas fa-copy"></i>'; }, 1500);
+                });
+            });
+            const styleSheet = document.createElement("style");
+            styleSheet.textContent = `@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }`;
+            document.head.appendChild(styleSheet);
+        }
+        
+        const qqCardDiv = document.getElementById('qqCard');
+        if (qqCardDiv) qqCardDiv.addEventListener('click', (e) => { e.preventDefault(); openQQGroupIntro(); });
+        window.copyServerInfo = copyServerInfo;
+
+        // 按钮涟漪效果
+        document.querySelectorAll('.mc-button, .cta-button, .secondary-button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size/2;
+                const y = e.clientY - rect.top - size/2;
+                ripple.style.cssText = `position:absolute; width:${size}px; height:${size}px; left:${x}px; top:${y}px; background:rgba(255,255,255,0.5); border-radius:50%; pointer-events:none; transform:scale(0); transition:transform 0.5s, opacity 0.5s; opacity:1;`;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                requestAnimationFrame(() => { ripple.style.transform = 'scale(1)'; ripple.style.opacity = '0'; });
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>
